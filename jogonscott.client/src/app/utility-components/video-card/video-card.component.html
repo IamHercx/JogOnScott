@@ -1,0 +1,48 @@
+<article class="video-card">
+  @if (playerUrl(); as player) {
+    <div class="player-wrap">
+      <iframe
+        [src]="player"
+        [title]="video().title"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+      <button type="button" class="close-player" (click)="cancel()" aria-label="Close video player">
+        ×
+      </button>
+    </div>
+  } @else {
+    <div class="poster">
+      <img
+        [src]="video().poster.src"
+        [alt]="video().poster.alt"
+        loading="lazy"
+        [style.object-position]="video().poster.position"
+      />
+      @if (needsConsent()) {
+        <div class="consent">
+          <p>Load this TikTok video? TikTok may set third-party cookies.</p>
+          <button type="button" class="action" (click)="loadOnce()">Load video</button>
+          <button type="button" class="cancel" (click)="cancel()">Cancel</button>
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="play-button"
+          (click)="play()"
+          [attr.aria-label]="'Play ' + video().title"
+        >
+          <span aria-hidden="true">▶</span>
+        </button>
+      }
+    </div>
+  }
+  <div class="video-copy">
+    <h3>{{ video().title }}</h3>
+    <p>{{ video().caption }}</p>
+    <a class="text-link" [href]="video().url" target="_blank" rel="noopener noreferrer"
+      >Watch on TikTok <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</article>

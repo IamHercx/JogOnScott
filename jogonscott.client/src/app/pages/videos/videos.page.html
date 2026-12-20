@@ -1,0 +1,19 @@
+<div class="site-container page-section">
+  <p class="eyebrow accent">On the run</p>
+  <h1 class="page-heading">Videos</h1>
+  <p class="page-intro">
+    Running around Forfar, race days and the little moments that make the miles worthwhile.
+  </p>
+  <section class="video-grid videos-list" aria-label="Selected TikTok videos">
+    @for (video of videos; track video.id) {
+      <app-video-card [video]="video" />
+    }
+  </section>
+  <a
+    class="text-link channel-link"
+    href="https://www.tiktok.com/@jogonscott"
+    target="_blank"
+    rel="noopener noreferrer"
+    >Visit JogOnScott on TikTok ↗</a
+  >
+</div>

@@ -1,0 +1,26 @@
+<div class="site-container page-section">
+  <p class="eyebrow accent">The miles between races</p>
+  <h1 class="page-heading">Training</h1>
+  <p class="page-intro">
+    Follow the build-up, everyday runs and the journey towards Berlin Marathon 2027.
+  </p>
+  <div class="training-list">
+    @for (post of posts; track post.slug) {
+      <article class="photo-hero training-card">
+        <img
+          [src]="post.hero.src"
+          [alt]="post.hero.alt"
+          [style.object-position]="post.hero.position"
+        />
+        <div class="photo-hero-content">
+          <p class="eyebrow">Build-up journal</p>
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.summary }}</p>
+          <a class="action" [routerLink]="['/training', post.slug]"
+            >Follow the build-up <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
+    }
+  </div>
+</div>

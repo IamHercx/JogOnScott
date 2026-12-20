@@ -1,0 +1,60 @@
+<section id="race-timeline" class="timeline" aria-labelledby="timeline-title">
+  <div class="timeline-heading">
+    <h2 id="timeline-title" class="section-heading">Race Timeline</h2>
+    <p class="section-description">From Couch to 5K to marathon day.</p>
+  </div>
+  <div class="timeline-rail">
+    @for (year of years(); track year.label) {
+      <section class="timeline-year" [attr.aria-label]="year.label">
+        <h3 class="year-label" [class.milestone-year]="year.label === 'The beginning'">
+          {{ year.label }}
+        </h3>
+        @for (race of year.races; track race.id) {
+          <article class="timeline-row" #timelineRow>
+            <div class="rail-date" aria-hidden="true">{{ railDate(race.date) }}</div>
+            <span class="marker" aria-hidden="true"></span>
+            <div class="race-card">
+              <img
+                [src]="race.hero.src"
+                [alt]="race.hero.alt"
+                [style.object-position]="race.hero.position"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="race-content">
+                <div class="race-label eyebrow">
+                  @if (race.status === 'milestone') {
+                    The starting line
+                  } @else if (race.status === 'dnf') {
+                    Race entry · DNF
+                  } @else if ($first && year === years()[0]) {
+                    Recent race
+                  } @else {
+                    {{ race.distanceCategory }}
+                  }
+                </div>
+                <div class="accent-rule"></div>
+                <h4>{{ race.name }}</h4>
+                <p class="race-date">{{ dateLabel(race.date) }}</p>
+                @if (race.status === 'dnf') {
+                  <div class="race-result"><strong>DNF</strong><span>Did not finish</span></div>
+                } @else if (race.officialFinishTime) {
+                  <div class="race-result">
+                    <strong>{{ race.officialFinishTime }}</strong><span>Official finish time</span>
+                  </div>
+                } @else if (race.stravaActivityTime && race.status === 'finished') {
+                  <div class="race-result">
+                    <strong>{{ race.stravaActivityTime }}</strong><span>Strava activity time</span>
+                  </div>
+                }
+                <a class="action" [routerLink]="['/races', race.slug]"
+                  >Read race story <span class="arrow" aria-hidden="true">→</span></a
+                >
+              </div>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</section>

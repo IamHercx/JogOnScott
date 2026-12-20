@@ -1,0 +1,16 @@
+.info-page {
+  min-height: 60vh;
+}
+.info-section {
+  display: grid;
+  gap: 0.5rem;
+}
+.info-section h2 {
+  font-size: 2rem;
+}
+.source-links {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}

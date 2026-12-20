@@ -1,0 +1,43 @@
+<div class="site-container page-section info-page">
+  <p class="eyebrow accent">JogOnScott</p>
+  <h1 class="page-heading">{{ page().title }}</h1>
+  <article class="article-copy">
+    @for (section of page().sections; track section.heading) {
+      <section class="info-section">
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.text }}</p>
+      </section>
+    }
+    @if (attributions()) {
+      <ul class="source-links">
+        <li>
+          <a
+            href="https://www.strava.com/athletes/124356936"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Scott Reid on Strava</a
+          >
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@jogonscott" target="_blank" rel="noopener noreferrer"
+            >JogOnScott on TikTok</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://www.generali-berlin-marathon.com/en"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Berlin Marathon organiser</a
+          >
+        </li>
+        <li>
+          <a href="/fonts/OFL.txt" target="_blank" rel="noopener noreferrer"
+            >Barlow Condensed font license</a
+          >
+        </li>
+      </ul>
+    }
+    <a class="text-link" routerLink="/" fragment="race-timeline">← Race Timeline</a>
+  </article>
+</div>

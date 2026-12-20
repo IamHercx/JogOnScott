@@ -1,0 +1,65 @@
+<footer class="site-footer">
+  <div class="site-container footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-wrap"><app-brand-mark class="footer-brand" /></div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a routerLink="/faq">FAQ &amp; help</a>
+        <a routerLink="/privacy">Privacy notice</a>
+        <a routerLink="/terms">Terms of use</a>
+        <a routerLink="/attributions">Attributions</a>
+        <button type="button" (click)="openCookieSettings(cookieDialog)">Cookie settings</button>
+      </nav>
+      <div class="social-links">
+        <a
+          href="https://www.strava.com/athletes/124356936"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Strava <span aria-hidden="true">↗</span></a
+        >
+        <a href="https://www.tiktok.com/@jogonscott" target="_blank" rel="noopener noreferrer"
+          >TikTok <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">© {{ year }} Scott Reid · JogOnScott</p>
+      <div class="appearance-control">
+        <span>Appearance</span>
+        <div class="segments" role="group" aria-label="Appearance">
+          @for (option of options; track option) {
+            <button
+              type="button"
+              [class.selected]="appearance.preference() === option"
+              [attr.aria-pressed]="appearance.preference() === option"
+              (click)="appearance.setPreference(option)"
+            >
+              {{ option }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog #cookieDialog class="cookie-dialog" aria-labelledby="cookie-heading">
+    <h2 id="cookie-heading">Cookie settings</h2>
+    <p>
+      JogOnScott saves your appearance and media preferences on this device. TikTok's embedded
+      player can load third-party content and cookies.
+    </p>
+    <label class="cookie-option">
+      <input
+        #mediaCheckbox
+        type="checkbox"
+        [checked]="mediaAllowed()"
+        (change)="mediaAllowed.set(mediaCheckbox.checked)"
+      />
+      <span>Allow embedded TikTok players when I press play</span>
+    </label>
+    <div class="dialog-actions">
+      <button type="button" class="action secondary" (click)="cookieDialog.close()">Cancel</button>
+      <button type="button" class="action" (click)="saveCookieSettings(cookieDialog)">
+        Save preferences
+      </button>
+    </div>
+  </dialog>
+</footer>

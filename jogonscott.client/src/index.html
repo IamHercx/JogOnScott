@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>JogOnScott | Every race tells a story</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Scott Reid's running journey from Couch to 5K at Forfar Loch to the Berlin Marathon in 2027."
+    />
+    <link rel="icon" type="image/png" href="images/runner-mark.png" />
+    <script>
+      (() => {
+        let preference = 'system';
+        try {
+          preference = localStorage.getItem('jogonscott-appearance') || 'system';
+        } catch {}
+        const theme =
+          preference === 'light' || preference === 'dark'
+            ? preference
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

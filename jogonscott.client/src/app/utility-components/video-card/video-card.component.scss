@@ -1,0 +1,114 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.video-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+}
+.poster,
+.player-wrap {
+  position: relative;
+  aspect-ratio: 16/11;
+  background: var(--ink);
+  isolation: isolate;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #15121045;
+  pointer-events: none;
+}
+.play-button {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--ivory);
+  background: #151210b0;
+  color: var(--ivory);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+.play-button:hover {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: var(--orange);
+}
+.play-button span {
+  margin-left: 3px;
+}
+.video-copy {
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.video-copy h3 {
+  font-size: 1.8rem;
+}
+.video-copy p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.player-wrap {
+  aspect-ratio: 9/10;
+}
+.player-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.close-player {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 1px solid var(--ivory);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  line-height: 1;
+  font-size: 1.5rem;
+}
+.consent {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 1rem;
+  background: #151210d9;
+  color: var(--ivory);
+}
+.consent p {
+  font-size: 0.9rem;
+}
+.consent .action {
+  align-self: center;
+}
+.cancel {
+  background: transparent;
+  color: var(--ivory);
+  text-decoration: underline;
+  border: 0;
+}

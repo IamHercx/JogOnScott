@@ -1,0 +1,47 @@
+<div class="site-container page-section">
+  <a class="text-link back-link" routerLink="/training">← Training</a>
+  @if (post(); as entry) {
+    <section class="photo-hero">
+      <img
+        [src]="entry.hero.src"
+        [alt]="entry.hero.alt"
+        [style.object-position]="entry.hero.position"
+        fetchpriority="high"
+      />
+      <div class="photo-hero-content">
+        <p class="eyebrow">Build-up journal</p>
+        <h1 class="page-heading">{{ entry.title }}</h1>
+        <p>{{ entry.summary }}</p>
+      </div>
+    </section>
+    <article class="article-copy">
+      <div class="tags">
+        @for (tag of entry.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+      <h2>The next chapter</h2>
+      @for (paragraph of entry.body; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (entry.relatedRaceSlug) {
+        <a class="text-link" [routerLink]="['/races', entry.relatedRaceSlug]"
+          >Berlin Marathon race details →</a
+        >
+      }
+    </article>
+    @if (related().length) {
+      <section class="related">
+        <h2 class="section-heading">Related videos</h2>
+        <div class="video-grid">
+          @for (video of related(); track video.id) {
+            <app-video-card [video]="video" />
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <h1 class="page-heading">Training entry unavailable</h1>
+    <p class="page-intro">Explore the published training journal.</p>
+  }
+</div>

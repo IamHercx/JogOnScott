@@ -1,0 +1,106 @@
+<div class="site-container page-section story-page">
+  <a class="text-link back-link" routerLink="/" fragment="race-timeline"
+    ><span aria-hidden="true">←</span> Race Timeline</a
+  >
+  @if (race(); as entry) {
+    <section class="photo-hero story-hero">
+      <img
+        [src]="entry.hero.src"
+        [alt]="entry.hero.alt"
+        [style.object-position]="entry.hero.position"
+        fetchpriority="high"
+      />
+      <div class="photo-hero-content">
+        <p class="eyebrow">
+          {{
+            entry.status === 'milestone'
+              ? 'The starting line'
+              : entry.status === 'upcoming'
+                ? 'Upcoming race'
+                : entry.distanceCategory
+          }}
+        </p>
+        <h1 class="page-heading">{{ entry.name }}</h1>
+        <p class="story-date">{{ dateLabel(entry.date) }}</p>
+      </div>
+    </section>
+    <div class="story-layout">
+      <article class="article-copy">
+        <h2>The race story</h2>
+        <p class="lead">{{ entry.summary }}</p>
+        @for (paragraph of entry.story; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (entry.stravaUrl) {
+          <a class="text-link" [href]="entry.stravaUrl" target="_blank" rel="noopener noreferrer"
+            >View activity on Strava ↗</a
+          >
+        }
+        @if (entry.sourceUrl) {
+          <a class="text-link" [href]="entry.sourceUrl" target="_blank" rel="noopener noreferrer"
+            >Race organiser ↗</a
+          >
+        }
+        @if (entry.slug === 'berlin-marathon-2027') {
+          <a class="action" routerLink="/training/road-to-berlin">Follow the build-up →</a>
+        }
+      </article>
+      <aside class="result-panel" aria-label="Race details">
+        <p class="eyebrow accent">Race details</p>
+        <dl>
+          <div>
+            <dt>Status</dt>
+            <dd>
+              {{
+                entry.status === 'dnf'
+                  ? 'DNF - did not finish'
+                  : entry.status === 'upcoming'
+                    ? entry.entryConfirmed
+                      ? 'Entry confirmed'
+                      : 'Upcoming'
+                    : entry.status === 'milestone'
+                      ? 'Milestone'
+                      : 'Finished'
+              }}
+            </dd>
+          </div>
+          @if (entry.officialFinishTime && entry.status !== 'dnf') {
+            <div>
+              <dt>Official finish time</dt>
+              <dd class="large-result">{{ entry.officialFinishTime }}</dd>
+            </div>
+          }
+          @if (entry.stravaActivityTime) {
+            <div>
+              <dt>
+                {{ entry.status === 'dnf' ? 'Recorded activity duration' : 'Strava activity time' }}
+              </dt>
+              <dd class="large-result">{{ entry.stravaActivityTime }}</dd>
+            </div>
+          }
+          @if (entry.stravaDistanceKm) {
+            <div>
+              <dt>Strava recorded distance</dt>
+              <dd>{{ entry.stravaDistanceKm }} km</dd>
+            </div>
+          }
+        </dl>
+      </aside>
+    </div>
+    @if (related().length) {
+      <section class="related">
+        <h2 class="section-heading">Related videos</h2>
+        <div class="video-grid">
+          @for (video of related(); track video.id) {
+            <app-video-card [video]="video" />
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <h1 class="page-heading">Race story unavailable</h1>
+    <p class="page-intro">
+      This race story may be awaiting publication. Explore the published race timeline.
+    </p>
+  }
+</div>

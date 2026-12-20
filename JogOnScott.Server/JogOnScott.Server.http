@@ -1,0 +1,6 @@
+@JogOnScott.Server_HostAddress = https://localhost:7162
+
+GET {{JogOnScott.Server_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###

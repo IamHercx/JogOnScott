@@ -1,0 +1,134 @@
+.home {
+  padding-block: clamp(1rem, 2.8vw, 2.25rem) 2.5rem;
+}
+.featured {
+  height: clamp(370px, 35vw, 450px);
+  align-items: center;
+  margin-bottom: clamp(2rem, 3vw, 3rem);
+}
+.featured::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(21, 18, 16, 0.95),
+      rgba(21, 18, 16, 0.74) 37%,
+      rgba(21, 18, 16, 0.23) 69%,
+      rgba(21, 18, 16, 0.02)
+    ),
+    linear-gradient(0deg, rgba(21, 18, 16, 0.2), transparent 70%);
+}
+.featured-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.6rem, 4vw, 3.75rem);
+  max-width: 730px;
+}
+.feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.feature-meta .eyebrow {
+  color: var(--gold);
+}
+.confirmed {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid #ffffff5e;
+  border-radius: 20px;
+  color: var(--ivory);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #15121070;
+}
+.confirmed span {
+  font-size: 0.65rem;
+  color: var(--gold);
+}
+.featured h1 {
+  font-size: clamp(4rem, 6.6vw, 6rem);
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+  max-width: 9ch;
+}
+.featured-date {
+  margin-top: 0.65rem;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+}
+.countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.countdown strong {
+  font: 800 clamp(3rem, 5vw, 4.3rem)/1 var(--heading-font);
+  font-variant-numeric: tabular-nums;
+}
+.countdown span {
+  font-weight: 700;
+  color: var(--ivory);
+}
+.race-state {
+  margin-top: 1rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.featured .action {
+  margin-top: 1.15rem;
+}
+.upcoming {
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.upcoming-race {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 8px;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .featured {
+    height: 405px;
+    margin-bottom: 1.85rem;
+  }
+  .featured::after {
+    background:
+      linear-gradient(90deg, #151210d9, #15121070 65%, #1512101a),
+      linear-gradient(0deg, #15121080, transparent 65%);
+  }
+  .featured-copy {
+    padding: 1.35rem;
+  }
+  .featured h1 {
+    font-size: clamp(3.7rem, 15vw, 5rem);
+  }
+  .feature-meta {
+    gap: 0.5rem;
+  }
+  .feature-meta .eyebrow {
+    font-size: 0.7rem;
+  }
+  .featured-date {
+    font-size: 1.15rem;
+  }
+  .countdown {
+    gap: 0.5rem;
+  }
+  .countdown span {
+    font-size: 0.9rem;
+  }
+}

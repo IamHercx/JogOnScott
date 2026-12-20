@@ -1,0 +1,17 @@
+.training-list {
+  display: grid;
+  margin-top: 2rem;
+  gap: 1.5rem;
+}
+.training-card {
+  min-height: 360px;
+  align-items: center;
+}
+.training-card h2 {
+  font-size: clamp(3rem, 6vw, 5rem);
+  margin-block: 0.5rem;
+}
+.training-card p:not(.eyebrow) {
+  margin: 0.6rem 0 1.2rem;
+  max-width: 46ch;
+}

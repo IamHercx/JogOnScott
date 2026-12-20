@@ -1,0 +1,7 @@
+.about-hero {
+  min-height: clamp(320px, 40vw, 470px);
+}
+.about-hero p:not(.eyebrow) {
+  font-size: 1.2rem;
+  font-weight: 700;
+}

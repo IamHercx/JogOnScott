@@ -1,0 +1,54 @@
+<div class="site-container home">
+  @if (featured; as race) {
+    <section class="featured photo-hero" aria-labelledby="featured-title">
+      <img
+        [src]="race.hero.src"
+        [alt]="race.hero.alt"
+        [style.object-position]="race.hero.position"
+        fetchpriority="high"
+      />
+      <div class="featured-copy">
+        <div class="feature-meta">
+          <span class="eyebrow">Next big race</span>
+          @if (race.entryConfirmed) {
+            <span class="confirmed"><span aria-hidden="true">●</span> Entry confirmed</span>
+          }
+        </div>
+        <h1 id="featured-title">{{ race.name }}</h1>
+        <p class="featured-date">{{ dateLabel(race.date) }}</p>
+        @if (countdown(); as days) {
+          @if (days > 0) {
+            <div class="countdown">
+              <strong>{{ days }}</strong><span>days to race day</span>
+            </div>
+          } @else {
+            <p class="race-state">Race date passed · update to follow</p>
+          }
+        } @else if (countdown() === 0) {
+          <p class="race-state">Race day is here!</p>
+        }
+        <a
+          class="action"
+          [routerLink]="
+            race.slug === 'berlin-marathon-2027'
+              ? ['/training', 'road-to-berlin']
+              : ['/races', race.slug]
+          "
+          >Follow the build-up <span class="arrow" aria-hidden="true">→</span></a
+        >
+      </div>
+    </section>
+  }
+  @if (upcoming.length) {
+    <section class="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title" class="section-heading">Coming up</h2>
+      @for (race of upcoming; track race.id) {
+        <a [routerLink]="['/races', race.slug]" class="upcoming-race"
+          ><span>{{ race.name }}</span
+          ><span>{{ dateLabel(race.date) }} →</span></a
+        >
+      }
+    </section>
+  }
+  <app-race-timeline [years]="archive" />
+</div>

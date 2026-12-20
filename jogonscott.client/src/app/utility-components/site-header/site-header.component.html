@@ -1,0 +1,78 @@
+<header class="masthead">
+  <div class="site-container header-inner">
+    <app-brand-mark (click)="closeMenus()" />
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a routerLink="/" fragment="race-timeline">Race Timeline</a>
+      <a routerLink="/training" routerLinkActive="active" ariaCurrentWhenActive="page">Training</a>
+      <a routerLink="/videos" routerLinkActive="active" ariaCurrentWhenActive="page">Videos</a>
+      <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+    </nav>
+    <div class="desktop-appearance">
+      <button
+        #appearanceTrigger
+        class="icon-button"
+        type="button"
+        aria-label="Appearance"
+        [attr.aria-expanded]="appearanceOpen()"
+        (click)="toggleAppearance()"
+      >
+        <span aria-hidden="true">{{ appearance.theme() === 'dark' ? '☾' : '☼' }}</span>
+      </button>
+      @if (appearanceOpen()) {
+        <div class="appearance-menu" aria-label="Appearance options">
+          @for (option of options; track option) {
+            <button
+              type="button"
+              [class.selected]="appearance.preference() === option"
+              [attr.aria-pressed]="appearance.preference() === option"
+              (click)="selectAppearance(option)"
+            >
+              <span class="option-icon" aria-hidden="true">{{
+                option === 'system' ? '▣' : option === 'light' ? '☼' : '☾'
+              }}</span>
+              <span class="option-label">{{ option }}</span>
+              @if (appearance.preference() === option) {
+                <span aria-hidden="true">✓</span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
+    <button
+      #mobileTrigger
+      class="mobile-toggle"
+      type="button"
+      [attr.aria-expanded]="mobileOpen()"
+      aria-controls="mobile-menu"
+      (click)="toggleMobile()"
+    >
+      Menu <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  @if (mobileOpen()) {
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Mobile navigation">
+        <a routerLink="/" fragment="race-timeline" (click)="closeMenus()">Race Timeline</a>
+        <a routerLink="/training" (click)="closeMenus()">Training</a>
+        <a routerLink="/videos" (click)="closeMenus()">Videos</a>
+        <a routerLink="/about" (click)="closeMenus()">About</a>
+      </nav>
+      <div class="mobile-appearance">
+        <span>Appearance</span>
+        <div class="mobile-options" role="group" aria-label="Appearance">
+          @for (option of options; track option) {
+            <button
+              type="button"
+              [class.selected]="appearance.preference() === option"
+              [attr.aria-pressed]="appearance.preference() === option"
+              (click)="selectAppearance(option)"
+            >
+              {{ option }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</header>
